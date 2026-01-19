@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANK UI</title>
+    <style>
+        #b1{
+            background-color: tomato;
+            color: brown;
+        }
+        #b2{
+            background-color: antiquewhite;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Balance : $ <span id="Balance">0</span></h2>
+
+    <label for="amount">Amount</label><br><br>
+    <input type="number" placeholder="ENTER MONEY" id="amount"><br><br>
+
+    <button id="b1" onclick="deposit()">Deposit</button>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <button id="b2" onclick="withdraw()">Withdraw</button>
+
+    <p id="message"></p>
+
+<script>
+    let Balance = 0;
+
+    function deposit() {
+        let amount = Number(document.getElementById('amount').value);
+
+        if (amount > 0) {
+            Balance += amount;
+            document.getElementById('Balance').innerText = Balance;
+            document.getElementById('message').innerText = "MONEY RECEIVED";
+        } else {
+            document.getElementById('message').innerText = "ENTER VALID NUMBER";
+        }
+
+        document.getElementById('amount').value = "";
+    }
+
+    function withdraw() {
+        let amount = Number(document.getElementById('amount').value);
+
+        if (amount > 0 && amount <= Balance) {
+            Balance -= amount;
+            document.getElementById('Balance').innerText = Balance;
+            document.getElementById('message').innerText = "MONEY WITHDRAWN";
+        } else {
+            document.getElementById('message').innerText = "INSUFFICIENT BALANCE";
+        }
+
+        document.getElementById('amount').value = "";
+    }
+</script>
+
+</body>
+</html>
